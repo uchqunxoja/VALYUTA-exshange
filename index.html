@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Valyuta Konvertori</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-indigo-900 via-slate-900 to-black">
+
+    <!-- Glow effect -->
+    <div class="absolute w-96 h-96 bg-indigo-600 opacity-30 blur-3xl rounded-full top-10 left-10"></div>
+    <div class="absolute w-96 h-96 bg-pink-600 opacity-30 blur-3xl rounded-full bottom-10 right-10"></div>
+
+    <div class="relative backdrop-blur-2xl bg-white/10 border border-white/20 rounded-[3rem] p-10 w-full max-w-xl shadow-2xl text-white">
+
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">
+                Valyuta Konvertori
+            </h1>
+            <p class="text-gray-300 mt-2 text-sm">Tez, Zamonaviy va Professional</p>
+        </div>
+
+        <div class="space-y-5">
+
+            <div>
+                <label class="text-sm text-indigo-300">Sana</label>
+                <input type="date" id="date_input"
+                    class="w-full mt-2 bg-white/20 border border-white/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-pink-400 transition-all text-white">
+            </div>
+
+            <div>
+                <label class="text-sm text-indigo-300">Miqdor</label>
+                <input type="number" id="amount" value="1"
+                    class="w-full mt-2 bg-white/20 border border-white/30 rounded-xl px-4 py-3 text-2xl font-bold outline-none focus:ring-2 focus:ring-pink-400 transition-all text-white">
+            </div>
+
+            <div>
+                <label class="text-sm text-indigo-300">Valyutadan</label>
+                <select id="from_currency"
+                    class="w-full mt-2 bg-white/20 border border-white/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-400 text-white"></select>
+            </div>
+
+            <div class="flex justify-center my-3">
+                <button onclick="swapCurrencies()" 
+                    class="w-12 h-12 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 flex items-center justify-center shadow-lg hover:scale-110 transition-all">
+                    <i class="fa-solid fa-right-left text-white"></i>
+                </button>
+            </div>
+
+            <div>
+                <label class="text-sm text-indigo-300">Valyutaga</label>
+                <select id="to_currency"
+                    class="w-full mt-2 bg-white/20 border border-white/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-400 text-white"></select>
+            </div>
+
+            <button id="convert_btn"
+                class="w-full mt-4 bg-gradient-to-r from-indigo-500 to-pink-500 py-4 rounded-xl font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-xl">
+                Hisoblash
+            </button>
+
+        </div>
+
+        <div id="result_container"
+            class="mt-6 p-5 rounded-2xl bg-white/20 border border-white/30 text-center">
+            <div id="result" class="text-xl font-bold text-pink-300">
+                Valyutani tanlang
+            </div>
+        </div>
+
+    </div>
+
+<script src="main.js"></script>
+
+<script>
+function swapCurrencies(){
+    const from = document.getElementById("from_currency");
+    const to = document.getElementById("to_currency");
+    [from.value, to.value] = [to.value, from.value];
+}
+</script>
+
+</body>
+</html>
